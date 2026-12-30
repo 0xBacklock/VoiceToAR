@@ -1,0 +1,20 @@
+<navigation-bar title="VoiceToAR" back="{{false}}" color="#F1F7F4" background="#101817" />
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="home">
+    <view class="preview">
+      <image class="fox" src="/assets/markers/test-marker.jpg" mode="aspectFit" aria-label="赤狐参考图" />
+      <view class="corner top-left"></view>
+      <view class="corner top-right"></view>
+      <view class="corner bottom-left"></view>
+      <view class="corner bottom-right"></view>
+      <text class="caption">赤狐 · 参考图</text>
+    </view>
+    <text class="title">赤狐 AR 扫描</text>
+    <text class="subtitle">对准另一块屏幕或纸上的赤狐原图</text>
+    <button class="launch" hover-class="pressed" bindtap="openCamera">
+      <view class="camera-icon"><view class="lens"></view></view>
+      <text>开始扫描</text>
+    </button>
+    <text class="privacy">仅在本机预览，不保存或上传画面</text>
+  </view>
+</scroll-view>

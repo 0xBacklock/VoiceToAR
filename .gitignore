@@ -1,0 +1,13 @@
+# 本机微信开发者工具配置
+/project.config.json
+/project.private.config.json
+/miniprogram_npm/
+/node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.log
+.DS_Store
+Thumbs.db

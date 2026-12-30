@@ -1,0 +1,108 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #101817;
+  color: #f1f7f4;
+}
+
+.scrollarea {
+  flex: 1;
+  height: 0;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 42rpx 48rpx 72rpx;
+}
+
+.preview {
+  position: relative;
+  width: 654rpx;
+  height: 654rpx;
+  max-width: 47vh;
+  max-height: 47vh;
+  border-radius: 42rpx;
+  overflow: hidden;
+}
+
+.fox {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.corner {
+  position: absolute;
+  width: 42rpx;
+  height: 42rpx;
+  border: 0 solid #b4ffdf;
+}
+
+.top-left { top: 30rpx; left: 30rpx; border-width: 5rpx 0 0 5rpx; border-top-left-radius: 14rpx; }
+.top-right { top: 30rpx; right: 30rpx; border-width: 5rpx 5rpx 0 0; border-top-right-radius: 14rpx; }
+.bottom-left { bottom: 30rpx; left: 30rpx; border-width: 0 0 5rpx 5rpx; border-bottom-left-radius: 14rpx; }
+.bottom-right { bottom: 30rpx; right: 30rpx; border-width: 0 5rpx 5rpx 0; border-bottom-right-radius: 14rpx; }
+
+.caption {
+  position: absolute;
+  bottom: 44rpx;
+  left: 62rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 32rpx;
+  background: rgba(10, 19, 17, 0.76);
+  font-size: 23rpx;
+}
+
+.title {
+  margin-top: 50rpx;
+  font-size: 52rpx;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-top: 16rpx;
+  color: #b7c8c2;
+  font-size: 28rpx;
+}
+
+.launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 430px;
+  height: 104rpx;
+  margin: 52rpx 0 22rpx;
+  padding: 0;
+  border-radius: 52rpx;
+  background: #99f2cb;
+  color: #0c3327;
+  font-size: 33rpx;
+  font-weight: 600;
+}
+
+.pressed { background: #72d8af; }
+
+.camera-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36rpx;
+  height: 26rpx;
+  margin-right: 20rpx;
+  border: 4rpx solid #0c3327;
+  border-radius: 8rpx;
+}
+
+.lens {
+  width: 12rpx;
+  height: 12rpx;
+  border: 3rpx solid #0c3327;
+  border-radius: 50%;
+}
+
+.privacy { color: #98afa6; font-size: 24rpx; }

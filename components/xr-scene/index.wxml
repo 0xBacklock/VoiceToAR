@@ -1,0 +1,32 @@
+<xr-scene
+  ar-system="modes:Marker;camera:Back"
+  bind:ready="onSceneReady"
+  bind:ar-ready="onARReady"
+  bind:ar-error="onARError"
+>
+  <xr-assets bind:loaded="onAssetsLoaded">
+    <xr-asset-load type="gltf" asset-id="fox" src="/assets/models/test-model.glb" />
+  </xr-assets>
+
+  <xr-ar-tracker
+    id="fox-marker"
+    mode="Marker"
+    src="/assets/markers/test-marker.jpg"
+    bind:ar-tracker-state="onTrackerState"
+    bind:ar-tracker-switch="onTrackerSwitch"
+  >
+    <!-- Marker 的 +Y 指向图面外。先将模型居中，再绕卡片中心转动。 -->
+    <xr-node visible="{{tracked}}" rotation="0 30 0">
+      <xr-gltf
+        model="fox"
+        position="0 0.00064 0.05582"
+        scale="0.0052 0.0052 0.0052"
+        bind:gltf-loaded="onModelReady"
+      />
+    </xr-node>
+  </xr-ar-tracker>
+
+  <xr-camera background="ar" is-ar-camera />
+  <xr-light type="ambient" color="1 1 1" intensity="1" />
+  <xr-light type="directional" rotation="40 170 0" color="1 1 1" intensity="2" />
+</xr-scene>

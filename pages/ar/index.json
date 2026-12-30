@@ -1,0 +1,14 @@
+{
+  "renderer": "webview",
+  "componentFramework": "exparser",
+  "navigationStyle": "default",
+  "navigationBarTitleText": "AR 相机",
+  "navigationBarBackgroundColor": "#101817",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#101817",
+  "disableScroll": true,
+  "visualEffectInBackground": "hidden",
+  "usingComponents": {
+    "camera-scene": "/components/xr-scene/index"
+  }
+}

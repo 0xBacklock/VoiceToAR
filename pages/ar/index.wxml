@@ -1,0 +1,28 @@
+<view class="camera-page">
+  <camera-scene
+    wx:if="{{mounted}}"
+    disable-scroll
+    width="{{renderWidth}}"
+    height="{{renderHeight}}"
+    style="display: block; width: {{width}}px; height: {{height}}px;"
+    bind:cameraready="onCameraReady"
+    bind:scanchange="onScanChange"
+    bind:cameraerror="onCameraError"
+  />
+  <view wx:if="{{phase === 'live'}}" class="overlay">
+    <view wx:if="{{scanStatus !== 'tracked'}}" class="frame">
+      <view class="edge tl"></view>
+      <view class="edge tr"></view>
+      <view class="edge bl"></view>
+      <view class="edge br"></view>
+    </view>
+    <view class="status">
+      <view class="dot {{scanStatus}}"></view>
+      <text>{{scanMessage}}</text>
+    </view>
+  </view>
+  <view wx:else class="notice">
+    <text class="message">{{message}}</text>
+    <button wx:if="{{action}}" class="action" bindtap="handleAction">{{action}}</button>
+  </view>
+</view>
