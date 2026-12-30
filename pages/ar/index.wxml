@@ -1,6 +1,7 @@
 <view class="camera-page">
   <camera-scene
-    wx:if="{{mounted}}"
+    wx:if="{{mounted && sceneConfig}}"
+    scene-config="{{sceneConfig}}"
     disable-scroll
     width="{{renderWidth}}"
     height="{{renderHeight}}"

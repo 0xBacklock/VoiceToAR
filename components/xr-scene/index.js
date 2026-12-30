@@ -2,6 +2,11 @@
 const TRACKER = { DETECTING: 1, DETECTED: 2, ERROR: 3 }
 
 Component({
+  // 每次挂载只接收一组参数。切换作品时由宿主页面重建整个组件。
+  properties: {
+    sceneConfig: Object
+  },
+
   data: { tracked: false },
 
   lifetimes: {
@@ -13,6 +18,7 @@ Component({
 
   methods: {
     onSceneReady({ detail }) {
+      if (this.closed) return
       this.xrScene = detail.value
       if (this.arReady) this.readTracker()
     },
@@ -20,7 +26,7 @@ Component({
     onARReady() {
       if (this.closed) return
       this.arReady = true
-      this.triggerEvent('cameraready')
+      this.triggerEvent('cameraready', { session: this.data.sceneConfig.session })
       this.readTracker()
       this.updateStatus()
     },
@@ -28,7 +34,7 @@ Component({
     readTracker() {
       // 初始状态可能在事件绑定前就已改变，补读一次当前值。
       if (!this.xrScene) return
-      const element = this.xrScene.getElementById('fox-marker')
+      const element = this.xrScene.getElementById('work-marker')
       if (!element) return
       const tracker = element.getComponent(wx.getXrFrameSystem().ARTracker)
       if (tracker) this.applyTrackerState(tracker)
@@ -80,7 +86,7 @@ Component({
       if (this.data.tracked) status = this.modelReady ? 'tracked' : 'rendering'
       if (status === this.lastStatus) return
       this.lastStatus = status
-      this.triggerEvent('scanchange', { status })
+      this.triggerEvent('scanchange', { status, session: this.data.sceneConfig.session })
     },
 
     onARError({ detail }) {
@@ -90,8 +96,9 @@ Component({
     failScene(source, error) {
       if (this.closed) return
       this.closed = true
-      console.error('赤狐 AR 场景异常', source, error)
-      this.triggerEvent('cameraerror', { source })
+      const { assetId, session } = this.data.sceneConfig
+      console.error('AR 场景异常', assetId, source, error)
+      this.triggerEvent('cameraerror', { source, session })
     }
   }
 })

@@ -5,22 +5,22 @@
   bind:ar-error="onARError"
 >
   <xr-assets bind:loaded="onAssetsLoaded">
-    <xr-asset-load type="gltf" asset-id="fox" src="/assets/models/test-model.glb" />
+    <xr-asset-load type="gltf" asset-id="{{sceneConfig.assetId}}" src="{{sceneConfig.modelPath}}" />
   </xr-assets>
 
   <xr-ar-tracker
-    id="fox-marker"
+    id="work-marker"
     mode="Marker"
-    src="/assets/markers/test-marker.jpg"
+    src="{{sceneConfig.markerPath}}"
     bind:ar-tracker-state="onTrackerState"
     bind:ar-tracker-switch="onTrackerSwitch"
   >
     <!-- Marker 的 +Y 指向图面外。先将模型居中，再绕卡片中心转动。 -->
-    <xr-node visible="{{tracked}}" rotation="0 30 0">
+    <xr-node visible="{{tracked}}" rotation="{{sceneConfig.rotation}}">
       <xr-gltf
-        model="fox"
-        position="0 0.00064 0.05582"
-        scale="0.0052 0.0052 0.0052"
+        model="{{sceneConfig.assetId}}"
+        position="{{sceneConfig.position}}"
+        scale="{{sceneConfig.scale}}"
         bind:gltf-loaded="onModelReady"
       />
     </xr-node>

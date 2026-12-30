@@ -1,19 +1,74 @@
 <navigation-bar title="VoiceToAR" back="{{false}}" color="#F1F7F4" background="#101817" />
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="home">
-    <view class="preview">
-      <image class="fox" src="/assets/markers/test-marker.jpg" mode="aspectFit" aria-label="赤狐参考图" />
-      <view class="corner top-left"></view>
-      <view class="corner top-right"></view>
-      <view class="corner bottom-left"></view>
-      <view class="corner bottom-right"></view>
-      <text class="caption">赤狐 · 参考图</text>
+    <view class="row">
+      <text class="title">作品库</text>
+      <button class="refresh" hover-class="pressed" bindtap="refresh">刷新清单</button>
     </view>
-    <text class="title">赤狐 AR 扫描</text>
-    <text class="subtitle">对准另一块屏幕或纸上的赤狐原图</text>
-    <button class="launch" hover-class="pressed" bindtap="openCamera">
-      <view class="camera-icon"><view class="lens"></view></view>
-      <text>开始扫描</text>
+    <text class="subtitle">选择作品，下载后扫描对应图片</text>
+
+    <view wx:if="{{listState === 'loaded'}}" class="grid">
+      <view wx:for="{{works}}" wx:key="id" data-id="{{item.id}}" bindtap="selectWork"
+        class="card {{selectedId === item.id ? 'selected' : ''}}" hover-class="pressed">
+        <view class="art">
+          <text class="placeholder">{{item.status === 'ready' ? '点击获取识别图' : item.statusText}}</text>
+          <image wx:if="{{item.status === 'ready'}}" class="cover" mode="aspectFill"
+            src="{{selectedId === item.id && markerPath ? markerPath : item.markerUrl}}" aria-label="{{item.name}}识别图" />
+          <text class="tag">#{{item.id}} · v{{item.version}}</text>
+        </view>
+        <view class="row info">
+          <text class="name">{{item.name}}</text>
+          <text class="action">{{selectedId === item.id ? '已选' : item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:elif="{{listState === 'failed'}}" class="panel">
+      <text class="warning">{{listError}}</text>
+      <text class="note">请检查电脑上的资源服务和同一 Wi-Fi 连接，再刷新清单。</text>
+    </view>
+    <view wx:else class="panel">
+      <text class="note">{{listState === 'empty' ? '暂无作品，稍后可刷新清单' : '正在读取作品清单…'}}</text>
+    </view>
+
+    <view wx:if="{{state !== 'idle'}}" class="panel">
+      <view wx:if="{{state === 'failed'}}" class="row">
+        <text class="warning">{{selectedName}} · {{error}}</text>
+        <button class="refresh" hover-class="pressed" bindtap="retry">重试</button>
+      </view>
+      <block wx:else>
+        <view class="row">
+          <text class="name">{{selectedName}}</text>
+          <text class="action">{{state === 'ready' ? '资源已就绪' : '下载与校验中'}}</text>
+        </view>
+        <view class="row metric">
+          <text>识别图 · JPG</text>
+          <text>{{state === 'ready' ? markerSize : marker + '%'}}</text>
+        </view>
+        <view wx:if="{{state === 'loading'}}" class="bar"><view class="fill" style="width: {{marker}}%"></view></view>
+        <view class="row metric">
+          <text>三维模型 · GLB</text>
+          <text>{{state === 'ready' ? modelSize : model + '%'}}</text>
+        </view>
+        <view wx:if="{{state === 'loading'}}" class="bar"><view class="fill" style="width: {{model}}%"></view></view>
+        <block wx:if="{{state === 'ready'}}">
+          <button class="launch" hover-class="pressed" bindtap="scanWork">
+            <view class="camera-icon"><view class="lens"></view></view>
+            <text>扫描{{selectedName}}</text>
+          </button>
+          <text class="note">请在另一块屏幕或纸上展示完整的{{selectedName}}识别图。</text>
+        </block>
+      </block>
+    </view>
+
+    <view class="local">
+      <image class="fox" src="/assets/markers/test-marker.jpg" mode="aspectFill" aria-label="本地赤狐参考图" />
+      <view class="intro">
+        <text class="name">赤狐 AR · 本地体验</text>
+        <text class="hint">对准另一块屏幕或纸上的赤狐原图</text>
+      </view>
+    </view>
+    <button class="launch local-launch" hover-class="pressed" bindtap="openCamera">
+      <text>扫描本地赤狐</text>
     </button>
     <text class="privacy">仅在本机预览，不保存或上传画面</text>
   </view>
